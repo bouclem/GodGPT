@@ -1,0 +1,47 @@
+# GodGPT Default Configuration
+# A GPT model with Mamba (State Space Model) and Mixture of Experts (MoE)
+
+# Model Architecture
+vocab_size: 32000
+hidden_size: 768
+num_layers: 12
+max_seq_length: 2048
+
+# Mamba (State Space Model) Configuration
+mamba:
+  d_model: 768        # Must match hidden_size
+  d_state: 16         # SSM state expansion factor
+  d_conv: 4           # Local convolution width
+  expand: 2           # Block expansion factor
+  dt_rank: auto       # Rank of dt projection
+  dt_min: 0.001
+  dt_max: 0.1
+  dt_init: random
+  dt_scale: 1.0
+  dt_init_floor: 0.0001
+  conv_bias: true
+  bias: false
+
+# Mixture of Experts Configuration
+moe:
+  num_experts: 8      # Total number of experts
+  num_experts_per_tok: 2   # Top-k experts per token
+  expert_dim: 3072    # Hidden dimension of expert FFN
+  router_aux_loss_coef: 0.01   # Load balancing loss coefficient
+  router_z_loss_coef: 0.001    # Router z-loss coefficient
+  use_expert_residual: true
+
+use_moe: true
+moe_frequency: 1      # Apply MoE every N layers (1 = all layers)
+
+# Regularization
+dropout: 0.1
+embed_dropout: 0.1
+
+# Training Settings
+tie_word_embeddings: true
+initializer_range: 0.02
+
+# Hardware Optimization
+use_cache: true
+dtype: float32

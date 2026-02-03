@@ -1,0 +1,29 @@
+# GodGPT Requirements
+# Core dependencies for the Mamba-MoE GPT implementation
+
+# Deep Learning Framework
+torch>=2.0.0
+
+# Numerical Computing
+numpy>=1.21.0
+
+# Tensor Operations
+einops>=0.6.0
+
+# Configuration
+pyyaml>=6.0
+
+# Logging and Progress
+tqdm>=4.65.0
+
+# Optional: For faster tokenizer regex
+regex>=2023.0.0
+
+# Optional: For advanced logging
+tensorboard>=2.12.0
+
+# Development dependencies (uncomment if needed)
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0
+# mypy>=1.0.0
